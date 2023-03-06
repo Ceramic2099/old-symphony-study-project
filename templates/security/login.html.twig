@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Log in!{% endblock %}
+
+{% block body %}
+
+    <div class="Middle Middle_top">
+        <div class="Middle-top">
+            <div class="wrap">
+                <div class="Middle-header">
+                    <h1 class="Middle-title">Авторизация</h1>
+                    <ul class="breadcrumbs Middle-breadcrumbs">
+                        <li class="breadcrumbs-item"><a href="{{ path('app_start_page') }}">Главная</a></li>
+                        <li class="breadcrumbs-item breadcrumbs-item_current"><span>Авторизация</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="Section">
+            <div class="wrap">
+                <form class="form Authorization" action="#" method="post">
+                    {% if error %}
+                        <div class="alert alert-danger">{{ error.messageKey }}</div>
+                    {% endif %}
+
+                    {% if app.user %}
+                        <div class="mb-3">
+                            Вы аутентифицированы как {{ app.user.userIdentifier }}
+                        </div>
+                    {% endif %}
+                    <br>
+                    <div class="row">
+                        <div class="row-block">
+                            <div class="form-group">
+                                <label class="form-label" for="inputEmail">Email</label>
+                                <input class="form-input" id="inputEmail" name="email" type="email" value="{{ last_username }}" placeholder="Ваш Email" autocomplete="email" required autofocus/>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="inputPassword">Пароль</label>
+                                <input class="form-input" id="inputPassword" name="password" type="password" placeholder="Ваш пароль" autocomplete="current-password" required/>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn_primary" type="submit">Войти</button>
+                            </div>
+                            <input type="hidden" name="_csrf_token"
+                                   value="{{ csrf_token('authenticate') }}"
+                            >
+                        </div>
+                    </div>
+                </form>
+
+                <div class="row">
+                    <div class="row-block">
+                <form class="form Authorization" action="{{ path('app_forgot_password_request') }}">
+                    <br>
+                    <div class="form-group">
+                        <button class="btn btn_warning" type="submit">Востановить пароль</button>
+                    </div>
+                </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {#
+        Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
+        See https://symfony.com/doc/current/security/remember_me.html
+
+        <div class="checkbox mb-3">
+            <label>
+                <input type="checkbox" name="_remember_me"> Remember me
+            </label>
+        </div>
+    #}
+
+{% endblock %}

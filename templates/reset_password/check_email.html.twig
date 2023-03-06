@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Password Reset Email Sent{% endblock %}
+
+{% block body %}
+
+<div class="row g-3 align-items-center">
+    <div class="col-auto">
+        <br>
+
+    <p>
+        Если учетная запись, соответствующая вашему адресу электронной почты, существует, то только что было отправлено электронное письмо, содержащее ссылку, которую вы можете использовать для сброса своего пароля.
+        Срок действия этой ссылки истечет в {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}.
+    </p>
+    <p>Если вы не получили электронное письмо, пожалуйста, проверьте свою папку со спамом или <a href="{{ path('app_forgot_password_request') }}">попробуйте снова</a>.</p>
+
+    </div>
+</div>
+
+{% endblock %}

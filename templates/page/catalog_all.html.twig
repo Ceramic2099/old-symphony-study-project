@@ -1,0 +1,174 @@
+{% extends 'base.html.twig' %}
+
+
+
+{% block body %}
+
+    <div class="Middle Middle_top">
+        <div class="Middle-top">
+            <div class="wrap">
+                <div class="Middle-header">
+                    <h1 class="Middle-title">Каталог</h1>
+                    <ul class="breadcrumbs Middle-breadcrumbs">
+                        <li class="breadcrumbs-item"><a href="{{ path('app_start_page') }}">Главная</a></li>
+                        <li class="breadcrumbs-item breadcrumbs-item_current"><span>Каталог</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="Section Section_column Section_columnLeft">
+            <div class="wrap">
+                <div class="Section-column">
+                    <div class="Section-columnSection">
+                        <header class="Section-header">
+                            <strong class="Section-title">Фильтр</strong>
+                        </header>
+                        <div class="Section-columnContent">
+                            <form class="form" method="post">
+                                <div class="form-group">
+                                    <div class="range Section-columnRange">
+
+                                        {% if app.request.request.get('price') %}
+                                            {% set price = app.request.request.get('price')|split(';') %}
+                                            <input class="range-line" id="price" name="price" type="text" data-type="double" data-min="10" data-max="1000" data-from="{{ price.0 }}" data-to="{{ price.1 }}"/>
+                                        {% else %}
+                                            <input class="range-line" id="price" name="price" type="text" data-type="double" data-min="10" data-max="1000" data-from="10" data-to="1000"/>
+                                        {% endif %}
+
+                                        <div class="range-price">Цена:&#32;
+                                            <div class="rangePrice"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <input class="form-input form-input_full" id="title" name="searchName" type="text" placeholder="Название" value="{{ app.request.request.get('searchName') }}"/>
+
+                                </div>
+                                <div class="form-group">
+                                    <select class="form-select" name="seller">
+                                        {% if app.request.request.get('seller') %}
+                                            {% set seller = app.request.request.get('seller')%}
+                                            <option selected="selected" disabled="disabled">{{seller}}</option>
+                                        {% else %}
+                                            <option selected="selected" disabled="disabled">Продавец</option>
+                                        {% endif %}
+
+
+                                        {% set newArray = [] %}
+                                        {% for goods in manyGoods %}
+                                            {% for seller in goods.seller %}
+                                                {% if seller.name not in newArray %}
+                                                    <option value="{{ seller.name }}">{{ seller.name }}</option>
+                                                    {% set newArray = newArray|merge([seller.name]) %}
+                                                {% endif %}
+                                            {% endfor %}
+                                        {% endfor %}
+
+
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="toggle">
+                                        {% if app.request.request.get('check') %}
+                                            <input name="check" type="checkbox" checked/><span class="toggle-box"></span><span class="toggle-text">Только активные</span>
+                                        {% else %}
+                                            <input name="check" type="checkbox"/><span class="toggle-box"></span><span class="toggle-text">Только активные</span>
+                                        {% endif %}
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <select name="options" class="form-select" multiple size="4">
+                                        <option disabled="disabled">Дополнительная опция</option>
+                                        {% for goods in manyGoods %}
+                                            <option>{{goods.keyfeature}}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <button class="btn btn-outline-secondary" type="submit"><a class="btn btn_square btn_dark btn_narrow">Применить</a></button>
+                                    <button class="btn btn-outline-secondary" type="reset"><a class="btn btn_square btn_warning btn_narrow" href="{{ path('app_catalog_all') }}">Сбросить фильтр</a></button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="Section-content">
+                    <div class="Sort">
+                        <div class="Sort-title">Сортировать по:
+                        </div>
+                        <div class="Sort-variants">
+                            {% if app.request.query.get('popular') == 'ASC' %}
+                                <a class="Sort-sortBy Sort-sortBy_dec" href="{{ path('app_catalog_all') ~ '?popular=DESC'}}">Популярности</a>
+                            {% elseif app.request.query.get('popular') == 'DESC' %}
+                                <a class="Sort-sortBy Sort-sortBy_inc" href="{{ path('app_catalog_all') ~ '?popular=ASC'}}">Популярности</a>
+                            {% else %}
+                                <a class="Sort-sortBy" href="{{ path('app_catalog_all') ~ '?popular=ASC'}}">Популярности</a>
+                            {% endif %}
+
+                            {% if app.request.query.get('price') == 'ASC' %}
+                                <a class="Sort-sortBy Sort-sortBy_dec" href="{{ path('app_catalog_all') ~ '?price=DESC'}}">Цене</a>
+                            {% elseif app.request.query.get('price') == 'DESC' %}
+                                <a class="Sort-sortBy Sort-sortBy_inc" href="{{ path('app_catalog_all') ~ '?price=ASC'}}">Цене</a>
+                            {% else %}
+                                <a class="Sort-sortBy" href="{{ path('app_catalog_all') ~ '?price=ASC'}}">Цене</a>
+                            {% endif %}
+
+                            {% if app.request.query.get('feedback') == 'ASC' %}
+                                <a class="Sort-sortBy Sort-sortBy_dec" href="{{ path('app_catalog_all') ~ '?feedback=DESC'}}">Отзывам</a>
+                            {% elseif app.request.query.get('feedback') == 'DESC' %}
+                                <a class="Sort-sortBy Sort-sortBy_inc" href="{{ path('app_catalog_all') ~ '?feedback=ASC'}}">Отзывам</a>
+                            {% else %}
+                                <a class="Sort-sortBy" href="{{ path('app_catalog_all') ~ '?feedback=ASC'}}">Отзывам</a>
+                            {% endif %}
+
+                            {% if app.request.query.get('newone') == 'ASC' %}
+                                <a class="Sort-sortBy Sort-sortBy_dec" href="{{ path('app_catalog_all') ~ '?newone=DESC'}}">Новизне</a>
+                            {% elseif app.request.query.get('newone') == 'DESC' %}
+                                <a class="Sort-sortBy Sort-sortBy_inc" href="{{ path('app_catalog_all') ~ '?newone=ASC'}}">Новизне</a>
+                            {% else %}
+                                <a class="Sort-sortBy" href="{{ path('app_catalog_all') ~ '?newone=ASC'}}">Новизне</a>
+                            {% endif %}
+
+                        </div>
+                    </div>
+                    <div class="Cards">
+
+                        {% for good in manyGoods %}
+                            <div class="Card"><a class="Card-picture" href="{{ path('app_goods_detail', {id: good.id}) }}"><img src="{{ asset(good.img) }}" alt="картинка"/></a>
+                                <div class="Card-content">
+
+                                    <strong class="Card-title"><a href="{{ path('app_goods_detail', {id: good.id}) }}">{{ good.name }}</a>
+                                    </strong>
+
+                                    <div class="Card-description">
+                                        <div class="Card-cost"><span class="Card-priceOld">{{ good.price }}</span><span class="Card-price">{{ good.discPrice }}</span>
+                                        </div>
+                                        <div class="Card-category">{{ good.catalog.name }}
+                                        </div>
+                                        <div class="Card-hover">
+                                            <a class="Card-btn" href="#"><img src="{{ asset('assets/img/icons/card/bookmark.svg') }}" alt="bookmark.svg"/></a>
+                                            <a class="Card-btn" href="#"><img src="{{ asset('assets/img/icons/card/cart.svg') }}" alt="cart.svg"/></a>
+                                            <a class="Card-btn" href="#"><img src="{{ asset('assets/img/icons/card/change.svg') }}" alt="change.svg"/></a>
+                                        </div>
+
+
+
+                                    </div>
+                                </div>
+                                <div class="Card-sale">-60%
+                                </div>
+                            </div>
+                        {% endfor %}
+
+
+                    </div>
+                    <div class="Pagination">
+                        <div class="Pagination-ins">{{ knp_pagination_render (manyGoods)}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+

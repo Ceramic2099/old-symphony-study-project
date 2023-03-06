@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+    <div class="Middle Middle_top">
+        <div class="Middle-top">
+            <div class="wrap">
+                <div class="Middle-header">
+                    <h1 class="Middle-title">Регистрация</h1>
+                    <ul class="breadcrumbs Middle-breadcrumbs">
+                        <li class="breadcrumbs-item"><a href="{{ path('app_start_page') }}">Главная</a></li>
+                        <li class="breadcrumbs-item breadcrumbs-item_current"><span>Регистрация</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="Section">
+
+            <div class="wrap">
+
+                <form class="form Authorization" action="{{ path('app_register') }}" method="post">
+                    {% if error %}
+                        <div class="col-12">
+                            <div class="alert alert-danger" role="alert" style="color: red; font-weight: bold; margin-left: 35%">
+                                {{ error.messageKey }}
+                            </div>
+                        </div>
+                        <br>
+                    {% endif %}
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                    <div class="row">
+                        <div class="row-block">
+                            <div class="form-group">
+                                <label class="form-label" for="inputFullName">ФИО</label>
+                                <input class="form-input" id="inputFullName" name="fullName" type="text" placeholder="Иванов Иван Иваныч" required/>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="inputEmail">E-mail</label>
+                                <input class="form-input" id="inputEmail" name="mail" type="text" placeholder="test@skillbox.ru" required/>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="inputPassword">Пароль</label>
+                                <input class="form-input" id="inputPassword" name="password" type="password" placeholder="Введите пароль" required/>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="passwordReply">Подтверждение пароля</label>
+                                <input class="form-input" id="passwordReply" name="passwordReply" type="password" placeholder="Введите пароль повторно"/>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn_primary" type="submit">Зарегистрироваться</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+

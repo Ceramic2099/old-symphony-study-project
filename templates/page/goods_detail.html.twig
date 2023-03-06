@@ -1,0 +1,257 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent () }}
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
+{% endblock %}
+
+{% block body %}
+
+    <div class="Middle Middle_top">
+        <div class="Middle-top">
+            <div class="wrap">
+                <div class="Middle-header">
+
+                    <h1 class="Middle-title">Товар</h1>
+
+                    <ul class="breadcrumbs Middle-breadcrumbs">
+
+
+
+                        <li class="breadcrumbs-item"><a href="{{ path('app_start_page') }}">Главная</a></li>
+                        <li class="breadcrumbs-item"><a href="catalog.html">Каталог</a></li>
+                        <li class="breadcrumbs-item"><a href="catalog.html">Ноутбуки</a></li>
+                        <li class="breadcrumbs-item breadcrumbs-item_current"><span>Товар</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="Section">
+            {% if app.session.flashBag.peek('flash_message')|length > 0 %}
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="alert alert-success" role="alert">
+                                {% for message in app.flashes('flash_message') %}
+                                    <p>{{ message }}</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+            <div class="wrap">
+                <div class="Product">
+                    <div class="ProductCard">
+                        <div class="ProductCard-look">
+                            <div class="ProductCard-photo">
+                                <div class="ProductCard-sale">-15%
+                                </div><img src="{{ asset(good.img) }}" alt="bigGoods.png"/>
+                            </div>
+                            <div class="ProductCard-picts"><a class="ProductCard-pict ProductCard-pict_ACTIVE" href="{{ asset(good.img) }}">
+                                    <img src="{{ asset(good.img) }}" alt="bigGoods.png"/></a>
+                                <a class="ProductCard-pict" href="{{ asset('assets/img/content/home/slider.png') }}"><img src="{{ asset('assets/img/content/home/slider.png') }}" alt="slider.png"/></a>
+                                <a class="ProductCard-pict" href="{{ asset('assets/img/content/home/videoca.png') }}"><img src="{{ asset('assets/img/content/home/videoca.png') }}" alt="videoca.png"/></a>
+                            </div>
+                        </div>
+                        <div class="ProductCard-desc">
+                            <div class="ProductCard-header">
+                                <h2 class="ProductCard-title">{{ good.name }}</h2>
+                                <div class="ProductCard-info">
+                                    <div class="ProductCard-cost">
+                                        <div class="ProductCard-price">${{ good.discPrice }}.00</div>
+                                        <div class="ProductCard-priceOld">${{  good.price }}.00</div>
+                                    </div>
+                                    <div class="ProductCard-compare"><a class="btn btn_default" href="#"><img class="btn-icon" src="{{ asset('assets/img/icons/card/change.svg') }}" alt="change.svg"/></a></div>
+                                </div>
+                            </div>
+                            <div class="ProductCard-text">
+                                <ul>
+                                    <li>{{ good.keyfeature }}</li>
+                                    <li>{{ good.keyfeature }}</li>
+                                    <li>{{ good.keyfeature }}</li>
+                                </ul>
+                            </div>
+                            <div class="ProductCard-cart">
+                                <div class="ProductCard-cartElement ProductCard-cartElement_amount">
+                                    <div class="Amount Amount_product">
+                                        <button class="Amount-remove" type="button"></button>
+                                        <input class="Amount-input form-input" name="amount" type="text" value="1"/>
+                                        <button class="Amount-add" type="button"></button>
+                                    </div>
+                                </div>
+                                <div class="ProductCard-cartElement"><a class="btn btn_primary" href="#"><img class="btn-icon" src="{{ asset('assets/img/icons/card/cart_white.svg') }}" alt="cart_white.svg"/><span class="btn-content">Купить</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="Tabs Tabs_default">
+                        <div class="Tabs-links">
+                            <a class="Tabs-link_ACTIVE Tabs-link" href="#description"><span>Описание</span></a>
+                            <a class="Tabs-link" href="#sellers"><span>Продавцы</span></a>
+                            <a class="Tabs-link" href="#addit"><span>Характеристики</span></a>
+                            <a class="Tabs-link" href="#reviews"><span>Отзывы ({{ feedbacks | length }})</span></a>
+                        </div>
+                        <div class="Tabs-wrap">
+                            <div class="Tabs-block" id="description">
+                                <h2>{{ good.name }}
+                                </h2>
+                                <p>{{ good.description }}</p><img class="pict pict_right" src="{{ asset(good.img) }}" alt="bigGoods.png"/>
+                                <ul>
+                                    <li>{{ good.keyfeature }}</li>
+                                    <li>{{ good.keyfeature }}</li>
+                                    <li>{{ good.keyfeature }}</li>
+                                </ul>
+                                <div class="clearfix">
+                                </div>
+                                <div class="table">
+                                    <table>
+                                        <tr>
+                                            <th>Табличка внутри описания</th>
+                                            <th>Значение
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <td>ываыв</td>
+                                            <td>llslssl
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="Tabs-block" id="sellers">
+                                <div class="Categories Categories_product">
+                                    {%  for seller in good.seller %}
+                                    <div class="Categories-row">
+                                        <div class="Categories-block Categories-block_info">
+                                            <div class="Categories-info">
+                                                <strong>{{seller.name}}
+                                                </strong>
+                                            </div>
+                                        </div>
+                                        <div class="Categories-splitProps">
+                                        </div>
+                                        <div class="Categories-block Categories-price">
+                                            <strong>€&#32;{{ good.discPrice }}
+                                            </strong>
+                                        </div>
+                                        <div class="Categories-block Categories-button"><a class="btn btn_primary" href="#"><img class="btn-icon" src="{{ asset('assets/img/icons/card/cart_white.svg') }}" alt="cart_white.svg"/>
+                                                <span class="btn-content">Купить</span></a>
+                                        </div>
+                                    </div>
+                                    {%  endfor %}
+                                </div>
+                            </div>
+                            <div class="Tabs-block" id="addit">
+                                <div class="Product-props">
+                                    <div class="Product-prop">
+                                        <strong>Lorem
+                                        </strong><span> Pfizer</span>
+                                    </div>
+                                    <div class="Product-prop">
+                                        <strong>ipsum
+                                        </strong><span> Lorem ipsum dolor sit</span>
+                                    </div>
+                                    <div class="Product-prop">
+                                        <strong>dolor sit
+                                        </strong><span> 5 ans</span>
+                                    </div>
+                                    <div class="Product-prop">
+                                        <strong>psum dolo
+                                        </strong><span> 2–3 jours</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="Tabs-block" id="reviews">
+                            {% if feedbacks | length > 0 and app.request.query.get('feedback') == NULL %}
+                                    <div class="Comments">
+                                        <div class="Comment">
+                                            <div class="Comment-column Comment-column_pict">
+                                                <div class="Comment-avatar">
+                                                </div>
+                                            </div>
+                                            <div class="Comment-column">
+                                                <header class="Comment-header">
+                                                    <div>
+                                                        <strong class="Comment-title">{{ feedbacks|first.user.fullName }}
+                                                        </strong><span class="Comment-date">{{ feedbacks|first.createdAt|date('Y-m-d') }}</span>
+                                                    </div>
+                                                </header>
+                                                <div class="Comment-content">{{ feedbacks|first.text }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <br>
+                                <button class="btn btn_muted"><a href="{{ app.current_route_parameters.id ~ '?feedback=all'}}">Загрузить еще</a></button>
+                                {% elseif  feedbacks | length > 0 and app.request.query.get('feedback') == 'all' %}
+
+                                    {% for feedback in feedbacks %}
+                                        <div class="Comments">
+                                            <div class="Comment">
+                                                <div class="Comment-column Comment-column_pict">
+                                                    <div class="Comment-avatar">
+                                                    </div>
+                                                </div>
+                                                <div class="Comment-column">
+                                                    <header class="Comment-header">
+                                                        <div>
+                                                            <strong class="Comment-title">{{ feedback.user.fullName }}
+                                                            </strong><span class="Comment-date">{{ feedback.createdAt|date('Y-m-d') }}</span>
+                                                        </div>
+                                                    </header>
+                                                    <div class="Comment-content">{{ feedback.text }}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+
+                            {% endif %}
+
+
+                                <header class="Section-header Section-header_product">
+                                    <h3 class="Section-title">Оставить отзыв</h3>
+                                </header>
+
+
+                                {%  if is_granted('IS_AUTHENTICATED_FULLY') %}
+                                {% else %}
+
+                                    <div>
+                                        <p class="label_warning">Для добавления отзыва, пожалуйста авторизируйтесь или зарегестрируйтесь.</p>
+                                    </div>
+
+                                {% endif %}
+
+
+
+                                {{ form_start(feedbackForm) }}
+
+                                {{ form_widget(feedbackForm) }}
+
+                                {%  if is_granted('IS_AUTHENTICATED_FULLY') %}
+                                    <br>
+                                    <button class="btn btn_success" type="submit">Оставить отзыв</button>
+                                {% else %}
+                                    <br>
+                                    <button class="btn btn_muted"><a href="{{ path('app_register') }}">Оставить отзыв</a></button>
+                                {% endif %}
+                                {{ form_end(feedbackForm) }}
+
+
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+

@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reset your password{% endblock %}
+
+{% block body %}
+    {% for flash_error in app.flashes('reset_password_error') %}
+        <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
+    {% endfor %}
+
+<div class="row g-3 align-items-center">
+    <div class="col-auto">
+<br>
+<h1>Сброс пароля</h1>
+
+{{ form_start(requestForm) }}
+    {{ form_row(requestForm.email) }}
+    <div>
+        <br>
+        <small>
+            Введите адрес вашей почты и мы отправим вам ссылку для сброса пароля.
+        </small>
+        <br>
+    </div>
+        <br>
+
+    <button class="btn btn_primary">Отправить письмо для сброса пароля</button>
+{{ form_end(requestForm) }}
+
+    </div>
+</div>
+
+{% endblock %}
