@@ -11,17 +11,23 @@ use App\Repository\BannerRepository;
 use App\Repository\CatalogRepository;
 use App\Repository\FeedbackRepository;
 use App\Repository\GoodsRepository;
+use App\Repository\UserRepository;
+use App\Security\Exception\CustomException;
 use ContainerJP5BEbZ\getGoodsRepositoryService;
 use Doctrine\Common\Annotations\Annotation;
 use Doctrine\ORM\EntityManager;
 use Doctrine\Persistence\ManagerRegistry;
 use Knp\Component\Pager\PaginatorInterface;
 use Psr\Cache\CacheItemInterface;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Variable;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\String\Slugger\SluggerInterface;
 use Symfony\Contracts\Cache\CacheInterface;
 
 class PageController extends AbstractController
@@ -209,5 +215,66 @@ class PageController extends AbstractController
         });
 
         return $this->render('page/about.html.twig', ['catalogCategory' => $catalog]);
+    }
+
+    #[IsGranted('IS_AUTHENTICATED_FULLY')]
+    #[Route('/profile/{id}', name: 'app_profile')]
+    public function profile(CatalogRepository $catalogRepository, CacheInterface $cache, Request $request, UserRepository $userRepository, UserPasswordHasherInterface $hasher, ManagerRegistry $doctrine, SluggerInterface $slugger): Response
+    {
+        $catalog = $cache->get('catalog_data', function (CacheItemInterface $cacheItem) use ($catalogRepository) {
+            $cacheItem->expiresAfter(intval($_ENV["CATALOG_CACHE_TIME"]));
+            return $catalogRepository->findActivCategory();
+        });
+
+        if ($request->isMethod('POST')) {
+            $user = $userRepository->find($request->attributes->get('id'));
+            if ($request->request->get('mail')) {
+                $user->setEmail($request->request->get('mail'));
+            }
+            if ($request->request->get('phone')) {
+                $user->setPhone($request->request->get('phone'));
+            }
+            if ($request->request->get('name')) {
+                $user->setFullName($request->request->get('name'));
+            }
+            if ($request->request->get('password') === $request->request->get('passwordReply')) {
+                $user->setPassword($hasher->hashPassword($user, $request->request->get('password')));
+            } else {
+                $error = new CustomException();
+                return $this->render('page/profile.html.twig', ['catalogCategory' => $catalog, 'error' => $error]);
+            }
+            if ($request->files->get('avatar')) {
+                /**
+                 * @var UploadedFile|null $image
+                 */
+                $image = $request->files->get('avatar');
+                $fileName = $slugger
+                    ->slug(pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME))
+                    ->append('-' . uniqid())
+                    ->append('.' . $image->guessExtension())
+                    ->toString()
+                ;
+
+                if ($image->getSize() > 2000000) {
+                    $error = ['messageKey' => 'Размер изображение превышает 2MB'];
+                    return $this->render('page/profile.html.twig', ['catalogCategory' => $catalog, 'error' => $error]);
+                }
+
+                $newFile = $image->move($this->getParameter('uploads_dir'), $fileName);
+                $user->setAvatar('assets/img/avatar/' . $fileName);
+            }
+
+
+            $em = $doctrine->getManager();
+            $em->persist($user);
+            $em->flush();
+
+
+
+        };
+
+        $error = ['messageKey' => 'Изменения успешно сохранены'];
+
+        return $this->render('page/profile.html.twig', ['catalogCategory' => $catalog, 'error' => $error]);
     }
 }

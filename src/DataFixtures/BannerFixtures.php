@@ -11,9 +11,9 @@ class BannerFixtures extends BaseFixtures
     {
         $this->createMany(Banner::class, 7, function (Banner $banner) {
             $banner
-                ->setName($this->faker->domainName)
+                ->setName($this->faker->domainName())
                 ->setImage('assets/img/content/home/banner/' . rand(1,5) . '.webp')
-                ->setDescription($this->faker->paragraph)
+                ->setDescription($this->faker->paragraph())
                 ;
 
             if (rand(1,10) > 2) {

@@ -1,3 +1,5 @@
+.idea
+/node_modules
 ###> symfony/framework-bundle ###
 *.log
 /.env.local
@@ -8,5 +10,3 @@
 /var/
 /vendor/
 ###< symfony/framework-bundle ###
-.idea
-/node_modules

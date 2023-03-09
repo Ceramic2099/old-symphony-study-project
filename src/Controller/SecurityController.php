@@ -70,7 +70,6 @@ class SecurityController extends AbstractController
             } else {
                 $error = new CustomException();
                 return $this->render('security/register.html.twig', ['catalogCategory' => $catalog, 'error' => $error]);
-
             }
 
             $em = $doctrine->getManager();

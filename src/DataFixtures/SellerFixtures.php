@@ -14,11 +14,11 @@ class SellerFixtures extends BaseFixtures implements DependentFixtureInterface
     {
         $this->createMany(Seller::class, 5, function (Seller $seller){
            $seller
-               ->setDescription($this->faker->paragraph)
-               ->setPhone($this->faker->phoneNumber)
-               ->setEmail($this->faker->email)
-               ->setName($this->faker->firstName)
-               ->setAdres($this->faker->address)
+               ->setDescription($this->faker->paragraph())
+               ->setPhone($this->faker->phoneNumber())
+               ->setEmail($this->faker->email())
+               ->setName($this->faker->firstName())
+               ->setAdres($this->faker->address())
 
                ->setImg('assets/img/avatar/' . rand(1,9) . '.jpg')
                ;

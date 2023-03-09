@@ -21,10 +21,10 @@ class UserFixtures extends BaseFixtures
     {
         $this->createMany(User::class, 5, function (User $user) {
             $user
-                ->setEmail($this->faker->email)
-                ->setFullName($this->faker->name)
+                ->setEmail($this->faker->email())
+                ->setFullName($this->faker->name())
                 ->setAvatar('assets/img/avatar/' . rand(1,9) . '.jpg')
-                ->setPhone($this->faker->phoneNumber)
+                ->setPhone($this->faker->phoneNumber())
                 ->setPassword($this->userPasswordHasher->hashPassword($user, 123456))
                 ;
         });

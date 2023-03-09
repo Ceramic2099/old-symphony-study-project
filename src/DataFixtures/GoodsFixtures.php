@@ -17,15 +17,15 @@ class GoodsFixtures extends BaseFixtures implements DependentFixtureInterface
         $this->createMany(Goods::class, 150, function (Goods $goods){
 
             $goods
-                ->setDescription($this->faker->paragraph)
+                ->setDescription($this->faker->paragraph())
                 ->setImg('assets/img/content/home/goods/' . rand(1,15) . '.webp')
-                ->setName($this->faker->name)
+                ->setName($this->faker->name())
                 ->setCount(rand(1,10))
                 ->setPrice(rand(500,1000))
                 ->setDiscPrice(rand(10,499))
 
                 ->setCatalog($this->getRandomReference(Catalog::class))
-                ->setKeyfeature($this->faker->city)
+                ->setKeyfeature($this->faker->city())
                 ->setNewIndex($this->faker->numberBetween(1,1000))
                 ->setPopularIndex($this->faker->numberBetween(1,1000))
                 ;

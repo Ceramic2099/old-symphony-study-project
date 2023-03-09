@@ -15,7 +15,7 @@ class FeedbackFixtures extends BaseFixtures implements DependentFixtureInterface
     {
         $this->createMany(Feedback::class, 300, function (Feedback $feedback) {
            $feedback
-               ->setText($this->faker->paragraph)
+               ->setText($this->faker->paragraph())
                ->setUser($this->getRandomReference(User::class))
                ->setGoods($this->getRandomReference(Goods::class))
                ->setCreatedAt($this->faker->dateTimeBetween('-50 days', '-1 day'))
