@@ -226,6 +226,8 @@ class PageController extends AbstractController
             return $catalogRepository->findActivCategory();
         });
 
+        $error = '';
+
         if ($request->isMethod('POST')) {
             $user = $userRepository->find($request->attributes->get('id'));
             if ($request->request->get('mail')) {
@@ -271,9 +273,9 @@ class PageController extends AbstractController
 
 
 
+            $error = ['messageKey' => 'Изменения успешно сохранены'];
         };
 
-        $error = ['messageKey' => 'Изменения успешно сохранены'];
 
         return $this->render('page/profile.html.twig', ['catalogCategory' => $catalog, 'error' => $error]);
     }
