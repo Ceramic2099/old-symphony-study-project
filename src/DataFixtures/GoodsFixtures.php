@@ -17,7 +17,7 @@ class GoodsFixtures extends BaseFixtures implements DependentFixtureInterface
         $this->createMany(Goods::class, 150, function (Goods $goods){
 
             $goods
-                ->setDescription($this->faker->paragraph())
+                ->setDescription($this->faker->paragraph(1))
                 ->setImg('assets/img/content/home/goods/' . rand(1,15) . '.webp')
                 ->setName($this->faker->name())
                 ->setCount(rand(1,10))
